@@ -44,6 +44,10 @@ class TestApp(unittest.TestCase):
     def test_divide(self):
         self.assertEqual(divide(6, 2), 3)
 
+    def test_divide_by_zero_raises_value_error(self):
+        with self.assertRaisesRegex(ValueError, "^division by zero$"):
+            divide(1, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
