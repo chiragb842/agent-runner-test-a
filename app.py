@@ -1,6 +1,11 @@
 """Tiny calculator module used for plugin testing."""
 
+import math
 import re
+
+_NUMBER_RE = re.compile(
+    r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+)
 
 
 def add(a, b):
@@ -8,11 +13,19 @@ def add(a, b):
 
 
 def parse_number(value):
-    """Extract a numeric value from text; returns 0 when missing."""
-    match = re.search(r"-?\d+(?:\.\d+)?", str(value))
-    if not match:
-        return 0
-    return float(match.group(0))
+    """Parse a complete numeric string, allowing surrounding whitespace.
+
+    Raises ValueError for non-numeric input and NaN/infinite values.
+    """
+    if not isinstance(value, str):
+        raise ValueError("value must be a string")
+    text = value.strip()
+    if not _NUMBER_RE.fullmatch(text):
+        raise ValueError(f"invalid number: {value!r}")
+    number = float(text)
+    if not math.isfinite(number):
+        raise ValueError(f"invalid number: {value!r}")
+    return number
 
 
 def divide(a, b):
