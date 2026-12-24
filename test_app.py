@@ -1,11 +1,15 @@
 import unittest
 
-from app import add, divide, parse_number
+from app import add, divide, parse_number, subtract
 
 
 class TestApp(unittest.TestCase):
     def test_add(self):
         self.assertEqual(add(2, 3), 5)
+
+    def test_subtract(self):
+        self.assertEqual(subtract(5, 3), 2)
+        self.assertEqual(subtract(3, 5), -2)
 
     def test_parse_number(self):
         self.assertEqual(parse_number("2.5"), 2.5)

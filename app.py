@@ -12,6 +12,10 @@ def add(a, b):
     return a + b
 
 
+def subtract(a, b):
+    return a - b
+
+
 def parse_number(value):
     """Parse a complete numeric string, allowing surrounding whitespace.
 
